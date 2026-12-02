@@ -1,6 +1,6 @@
 # currency-rates
 
-![CI](https://github.com/xoAge/currency-rates/actions/workflows/ci.yml/badge.svg)
+[![CI](https://github.com/xoAge/currency-rates/actions/workflows/ci.yml/badge.svg)](https://github.com/xoAge/currency-rates/actions/workflows/ci.yml)
 
 REST-сервис курсов валют на основе данных ЦБ РФ: курсы на сегодня, 
 курс одной валюты и конвертация между любыми двумя валютами через рубль.
