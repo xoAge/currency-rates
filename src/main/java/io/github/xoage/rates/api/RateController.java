@@ -1,8 +1,7 @@
 package io.github.xoage.rates.api;
 
-import io.github.xoage.rates.rate.DailyRates;
-import io.github.xoage.rates.rate.Rate;
 import io.github.xoage.rates.rate.RateService;
+import io.swagger.v3.oas.annotations.Operation;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Positive;
 import org.springframework.web.bind.annotation.*;
@@ -26,6 +25,7 @@ public class RateController {
         return DailyRatesResponse.from(rateService.getDailyRates());
     }
 
+    @Operation(summary = "Курс одной валюты", description = "Код из трёх латинских букв, регистр не важен")
     @GetMapping("/rates/{code}")
     public RateResponse getRate(@PathVariable @Pattern(regexp = CURRENCY_CODE) String code) {
         return RateResponse.from(rateService.getRate(code));
