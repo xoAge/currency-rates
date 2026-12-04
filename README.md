@@ -13,6 +13,7 @@ REST-сервис курсов валют на основе данных ЦБ Р
 - **Caffeine** - кеш курсов в памяти
 - **JUnit 5, Mockito, AssertJ, MockMvc, MockRestServiceServer** - тесты
 - **Docker** (многоэтапная сборка), **GitHub Actions** (CI)
+- **springdoc-openapi** - документация API и Swagger UI
 
 ## Возможности
 
@@ -34,6 +35,11 @@ REST-сервис курсов валют на основе данных ЦБ Р
 
 Курс `rubPerUnit` - сколько рублей стоит **одна** единица валюты (номинал ЦБ уже учтён: например, 
 ЦБ публикует курс за 100 иен, а сервис отдаёт курс за 1 иену).
+
+## Документация API
+
+После запуска Swagger UI доступен по адресу http://localhost:8082/swagger-ui.html,
+описание в формате OpenAPI: http://localhost:8082/v3/api-docs
 
 ### Примеры
 
@@ -96,6 +102,39 @@ config-> CbrProperties, CbrClientConfig, CacheConfig        - настройки
 docker build -t currency-rates .
 docker run --rm -p 8082:8082 currency-rates
 ```
+
+### Локально
+
+Нужен JDK 21.
+
+    ./mvnw spring-boot:run
+В Windows:
+
+    ./mvnw.cmd spring-boot:run
+
+Проверка: http://localhost:8082/rates/usd
+
+## Деплой
+
+Сервис готов к развёртыванию на любой платформе, где можно запустить Docker-контейнер
+(PaaS или VPS). Публичного экземпляра сейчас нет.
+
+- Порт берётся из переменной `PORT`, по умолчанию `8082`.
+- Адрес API ЦБ и таймауты задаются переменными `CBR_BASE_URL`,
+  `CBR_CONNECT_TIMEOUT`, `CBR_READ_TIMEOUT`.
+- Образ собирается в два этапа (JDK для сборки, JRE для запуска), приложение
+  работает от пользователя без привилегий.
+- Лимит памяти JVM: 75% от памяти контейнера (`-XX:MaxRAMPercentage=75`),
+  поэтому хватает контейнера на 512 МБ.
+
+### Запуск на VPS
+
+    git clone https://github.com/xoAge/currency-rates.git
+    cd currency-rates
+    docker build -t currency-rates .
+    docker run -d --restart unless-stopped -p 80:8082 --name currency-rates currency-rates
+
+Проверка: `curl http://<адрес сервера>/rates/usd`.
 
 ## Настройки
 
